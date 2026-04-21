@@ -1,0 +1,15 @@
+#include <stdio.h>
+#include <sys/types.h>
+#include <unistd.h>
+
+int main()
+{
+    // fork() creates a new child process
+    fork();
+
+    printf("Hello world!\n");
+    printf("Parent Process id = %d\n", getppid());
+    printf("Child Process id = %d\n", getpid());
+
+    return 0;
+}

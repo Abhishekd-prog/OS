@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+int main()
+{
+    int n = 3; // Number of processes
+    int bt[3] = {5, 4, 2}; // Burst time
+    int rt[3]; // Remaining time
+    int wt[3]; // Waiting time
+    int currentTime = 0; // Current CPU time
+    int timeQuantum = 2; // Time quantum
+    int completedPr = 0; // Completed process count
+    int i;
+
+    // Initialize remaining time
+    for(i = 0; i < n; i++)
+    {
+        rt[i] = bt[i];
+    }
+
+    // Execute until all processes are completed
+    while(completedPr < n)
+    {
+        for(i = 0; i < n; i++)
+        {
+            if(rt[i] > 0)
+            {
+                if(rt[i] > timeQuantum)
+                {
+                    currentTime = currentTime + timeQuantum;
+                    rt[i] = rt[i] - timeQuantum;
+                }
+                else
+                {
+                    currentTime = currentTime + rt[i];
+                    wt[i] = currentTime - bt[i];
+                    rt[i] = 0;
+                    completedPr++;
+                }
+            }
+        }
+    }
+
+    printf("Process\tBurst Time\tWaiting Time\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("P%d\t\t%d\t\t%d\n", i+1, bt[i], wt[i]);
+    }
+
+    return 0;
+}

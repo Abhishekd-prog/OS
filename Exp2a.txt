@@ -1,0 +1,60 @@
+Experiment 2: Write shell scripts to do the following:
+
+a. Display OS version, release number, kernel version
+b. Display the top 10 processes in descending order
+c. Display processes with the highest memory usage
+d. Display the currently logged-in user and log name
+e. Display current shell, home directory, operating system type, current PATH setting, current working directory
+
+
+Steps to run a program:
+1. Open Text Editor
+2. Type shell program
+3. Save the file with extension .sh (e.g., shelldemo.sh)
+4. Open Terminal (Ctrl + Alt + T)
+5. Run using: bash shelldemo.sh
+
+
+# Shell Script
+
+# a) OS details
+echo "Kernel Information:"
+uname -a
+
+echo "OS Version and Release:"
+lsb_release -a
+
+
+# b) Top 10 processes (descending order)
+echo "Top 10 Processes:"
+ps aux --sort=-%cpu | head -10
+
+
+# c) Processes with highest memory usage
+echo "Processes with highest memory usage:"
+ps aux --sort=-%mem | head -10
+
+
+# d) Logged-in user and log name
+echo "Current User:"
+whoami
+
+echo "Log Name:"
+logname
+
+
+# e) System environment details
+echo "Current Shell:"
+echo $SHELL
+
+echo "Home Directory:"
+echo $HOME
+
+echo "Operating System:"
+uname -o
+
+echo "PATH Variable:"
+echo $PATH
+
+echo "Current Working Directory:"
+pwd

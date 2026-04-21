@@ -1,0 +1,91 @@
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Initialize semaphore to 1
+int s = 1;
+
+// Number of full slots
+int full = 0;
+
+// Number of empty slots (buffer size = 3)
+int empty = 3;
+
+// Item counter
+int x = 0;
+
+// Producer function
+void producer()
+{
+    s = s - 1;
+    full = full + 1;
+    empty = empty - 1;
+    x = x + 1;
+
+    printf("\nProducer produces item = %d", x);
+
+    s = s + 1;
+}
+
+// Consumer function
+void consumer()
+{
+    s = s - 1;
+    full = full - 1;
+    empty = empty + 1;
+
+    printf("\nConsumer consumes item = %d", x);
+
+    x = x - 1;
+    s = s + 1;
+}
+
+int main()
+{
+    int n;
+
+    printf("\n1. Press 1 for Producer");
+    printf("\n2. Press 2 for Consumer");
+    printf("\n3. Press 3 to Exit");
+
+    while (1)
+    {
+        printf("\nEnter your choice: ");
+        scanf("%d", &n);
+
+        switch (n)
+        {
+            case 1:
+                if ((s == 1) && (empty != 0))
+                {
+                    producer();
+                }
+                else
+                {
+                    printf("\nBuffer is full!");
+                }
+                break;
+
+            case 2:
+                if ((s == 1) && (full != 0))
+                {
+                    consumer();
+                }
+                else
+                {
+                    printf("\nBuffer is empty!");
+                }
+                break;
+
+            case 3:
+                printf("\nWe have studied Producer Consumer problem using semaphore\n");
+                exit(0);
+
+            default:
+                printf("\nInvalid choice!");
+        }
+    }
+
+    return 0;
+}

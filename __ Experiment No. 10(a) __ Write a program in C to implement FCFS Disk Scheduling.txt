@@ -1,0 +1,41 @@
+// Experiment No. 10(a)
+// Write a program in C to implement FCFS Disk Scheduling
+
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int i, n, req[50], mov = 0, cp;
+
+    // Input current head position
+    printf("Enter the current position:\n");
+    scanf("%d", &cp);
+
+    // Input number of disk requests
+    printf("Enter the number of requests:\n");
+    scanf("%d", &n);
+
+    // Input request sequence
+    printf("Enter the request order:\n");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &req[i]);
+    }
+
+    // Movement from current position to first request
+    mov += abs(cp - req[0]);
+    printf("%d -> %d", cp, req[0]);
+
+    // Movement for remaining requests
+    for (i = 1; i < n; i++)
+    {
+        mov += abs(req[i] - req[i - 1]);
+        printf(" -> %d", req[i]);
+    }
+
+    printf("\nTotal head movement = %d\n", mov);
+
+    return 0;
+}

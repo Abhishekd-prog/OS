@@ -1,0 +1,96 @@
+LINUX COMMANDS WITH EXPLANATION AND EXAMPLE
+
+pwd
+Explanation: Displays the current working directory.
+Example:
+pwd
+
+ls
+Explanation: Lists files and directories in the current folder.
+Example:
+ls
+
+ls -l
+Explanation: Displays detailed information (permissions, size, date) of files.
+Example:
+ls -l
+
+cd
+Explanation: Changes the current directory.
+Example:
+cd Documents
+
+mkdir
+Explanation: Creates a new directory.
+Example:
+mkdir myfolder
+
+rmdir
+Explanation: Removes an empty directory.
+Example:
+rmdir myfolder
+
+touch
+Explanation: Creates a new empty file.
+Example:
+touch file.txt
+
+cat
+Explanation: Displays the content of a file.
+Example:
+cat file.txt
+
+cp
+Explanation: Copies a file from one location to another.
+Example:
+cp file1.txt file2.txt
+
+mv
+Explanation: Moves or renames a file.
+Example:
+mv file1.txt newfile.txt
+
+rm
+Explanation: Deletes a file.
+Example:
+rm file.txt
+
+nano
+Explanation: Opens a file in a text editor for editing.
+Example:
+nano file.txt
+
+head
+Explanation: Displays the first 10 lines of a file.
+Example:
+head file.txt
+
+tail
+Explanation: Displays the last 10 lines of a file.
+Example:
+tail file.txt
+
+whoami
+Explanation: Shows the current logged-in user.
+Example:
+whoami
+
+who
+Explanation: Displays all logged-in users.
+Example:
+who
+
+date
+Explanation: Shows current system date and time.
+Example:
+date
+
+clear
+Explanation: Clears the terminal screen.
+Example:
+clear
+
+chmod
+Explanation: Changes file permissions.
+Example:
+chmod +x script.sh

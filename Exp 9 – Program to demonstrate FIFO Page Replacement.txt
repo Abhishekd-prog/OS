@@ -1,0 +1,78 @@
+
+
+#include <stdio.h>
+
+int main()
+{
+    int n, frames, i, j = 0, pageFaults = 0;
+
+    // Input the length of the reference string
+    printf("Enter the length of the reference string: ");
+    scanf("%d", &n);
+
+    int ref[n]; // Array to store reference string
+
+    // Input the reference string
+    printf("Enter the reference string: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &ref[i]);
+    }
+
+    // Input the number of frames
+    printf("Enter the number of frames: ");
+    scanf("%d", &frames);
+
+    int f[frames]; // Array to store pages in frames
+
+    // Initialize frames as empty
+    for(i = 0; i < frames; i++)
+    {
+        f[i] = -1;
+    }
+
+    // Print table headings
+    printf("\nRef\t");
+    for(i = 0; i < frames; i++)
+    {
+        printf("F%d\t", i+1);
+    }
+    printf("\n");
+
+    // Process each page
+    for(i = 0; i < n; i++)
+    {
+        int found = 0;
+
+        // Check if page already exists
+        for(int k = 0; k < frames; k++)
+        {
+            if(f[k] == ref[i])
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        // If not found → Page Fault
+        if(!found)
+        {
+            f[j] = ref[i];
+            j = (j + 1) % frames;
+            pageFaults++;
+        }
+
+        // Print current state
+        printf("%d\t", ref[i]);
+        for(int k = 0; k < frames; k++)
+        {
+            printf("%d\t", f[k]);
+        }
+        printf("\n");
+    }
+
+    // Total page faults
+    printf("\nTotal Page Faults: %d\n", pageFaults);
+
+    return 0;
+}
